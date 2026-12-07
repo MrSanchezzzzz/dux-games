@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMAIL } from '../../socials.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const title = 'Our Games — DUX Games';
@@ -29,7 +30,7 @@ const games = [
   },
   {
     name: 'Afterburn',
-    blurb: 'An arcade space shooter where gravity is a weapon and fuel is life. Slingshot around planets, take down colossal Swarm bosses and build your own fleet. Coming soon to iPhone.',
+    blurb: 'An arcade space shooter where gravity is a weapon and fuel is life. Ride planet orbits to pick up speed, take down colossal Swarm bosses and build your own fleet. Coming soon to iPhone.',
     tags: ['Arcade', 'Space shooter', 'Coming soon'],
     icon: `${base}assets/afterburn-icon.png`,
     emoji: null,
@@ -85,7 +86,7 @@ const shipped = games.filter(g => g.out).length;
     <div class="container">
       <div class="contact-inner">
         <h2>Got an idea? Let's talk<span class="dot">.</span></h2>
-        <a class="mail" href="mailto:kremenchuksh@gmail.com">kremenchuksh@gmail.com</a>
+        <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
     </div>
   </section>

@@ -1,36 +1,56 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { socials } from '../../socials.js';
+const discord = socials.find(s => s.name === 'Discord').url;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // ponytail: no App Store link yet — swap `appStore` in (and the CTA text) the day Afterburn goes live.
 const appStore = null;
 
 const title = 'Afterburn — arcade space shooter for iPhone — DUX Games';
-const description = 'Afterburn: an arcade space shooter for iPhone. Fly through gravity wells, manage your fuel, fight colossal bio-mechanical bosses and build your own fleet. Coming soon to the App Store.';
+const description = 'Afterburn is an arcade space shooter for iPhone: ride planet orbits, manage your fuel, beat 14 colossal Swarm bosses. Coming soon.';
 const canonical = 'https://mrsanchezzzzz.github.io/dux-games/afterburn/';
 const icon = `${base}assets/afterburn-icon.png`;
-const ogImage = `${import.meta.env.SITE}${icon}`;
+// A 1200×630 share card (X / Discord / iMessage crop a square icon badly); the icon stays the JSON-LD image.
+const ogImage = `${import.meta.env.SITE}${base}assets/og/afterburn.png`;
 
-// Muted + no controls + looped background autoplay. loop needs playlist=<same id> to work.
-const ytId = 'Su6_Hsn9QVU';
+// The promo: muted, looped, no controls (a living backdrop). loop needs playlist=<same id> to work.
+const ytId = '2R1_w49Cimc';
 const ytSrc = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}&modestbranding=1&rel=0&playsinline=1&disablekb=1`;
+const ytWatch = `https://youtu.be/${ytId}`;
 
+const numbers = [
+  { num: '100', lbl: 'Missions' },
+  { num: '10', lbl: 'Chapters' },
+  { num: '14', lbl: 'Bosses' },
+  { num: '8', lbl: 'Ships' },
+];
+
+// Icons: 24×24 line drawings (stroke = currentColor), one per feature.
 const features = [
-  { emoji: '🪐', title: 'Gravity is a weapon', text: 'Planets pull you in. Slingshot around them, hold an orbit, dodge into a black hole’s shadow — every map bends your flight path.' },
-  { emoji: '⛽', title: 'Every burn counts', text: 'Thrust drains your fuel. Run dry and you drift. Grab tanks, crack loot containers and plan the route before the engine dies.' },
-  { emoji: '👾', title: 'Colossal bosses', text: 'Ten chapter bosses and four superbosses from the Swarm — each with its own trick and a final phase that changes the rules.' },
-  { emoji: '🚀', title: 'Your fleet, your paint', text: 'Collect eight ships with their own traits, bolt guns onto five hardpoints, upgrade engines and armour, and paint the hull — some paints are even alive.' },
+  { title: 'Gravity is a weapon', text: 'Planets pull you in. Catch an orbit and ride it: the longer you stay on, the faster you come off. In the last chapter, black holes swallow ships whole.',
+    icon: '<circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-24 12 12)"/>' },
+  { title: 'Every burn counts', text: 'Thrust burns fuel. Run dry and the engine dies: you drift. Grab tanks, break open cargo and plan the route before you need it.',
+    icon: '<path d="M12 3c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0C6 10.2 9 7 12 3Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>' },
+  { title: 'Colossal bosses', text: 'Ten chapter bosses from the Swarm and four more beyond them. Each fights its own way, and its last phase changes the rules.',
+    icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>' },
+  { title: 'Missions that change', text: 'Escort a hauler, tow cargo past the mines, hold an orbit under fire, hunt a guarded elite, recover lost black boxes.',
+    icon: '<path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/>' },
+  { title: 'Your fleet, your paint', text: 'Eight ships, each with its own super. Upgrade the engine, the armour and the guns, and paint the hull — some paints are alive.',
+    icon: '<path d="M12 2.5 15 11l5 3-8 1.5L4 14l5-3 3-8.5Z"/><path d="M9.5 18.5 12 21l2.5-2.5"/>' },
+  { title: 'Endless', text: 'Sector after sector, a boss every third, all fitted to your ship. Your record is the furthest sector you reach.',
+    icon: '<path d="M6.5 15.5a3.5 3.5 0 1 1 0-7c3 0 8 7 11 7a3.5 3.5 0 1 0 0-7c-3 0-8 7-11 7Z"/>' },
 ];
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Afterburn",
-  "description": "An arcade space shooter: gravity wells, fuel management, colossal bosses and a fleet of upgradeable ships.",
+  "description": "An arcade space shooter: planet orbits, fuel management, colossal bosses, an Endless mode and a fleet of upgradeable ships.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "iOS",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "image": ogImage,
+  "image": `${import.meta.env.SITE}${icon}`,
   "url": canonical,
   "publisher": { "@type": "Organization", "name": "DUX Games" }
 });
@@ -40,25 +60,34 @@ const jsonLd = JSON.stringify({
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="container ab-hero">
-      <img class="ab-icon" src={icon} alt="Afterburn app icon" width="96" height="96" />
-      <span class="kicker"><span class="eyebrow-dot"></span>Arcade · Space shooter · iOS</span>
-      <h1>Light the <em>afterburner.</em></h1>
-      <p class="lede">An arcade space shooter where gravity is a weapon and fuel is life. Fight your way through ten chapters of the Swarm, take down colossal bosses, and build the fleet that finally ends it.</p>
+      <div class="ab-icon-wrap">
+        <img class="ab-icon" src={icon} alt="Afterburn app icon" width="512" height="512" />
+      </div>
+      <span class="kicker"><span class="eyebrow-dot"></span>Afterburn · Arcade space shooter · iPhone</span>
+      <h1>The Swarm is <em>coming.</em></h1>
+      <p class="lede">An arcade space shooter where gravity is a weapon and fuel is life. Fight through ten chapters of the Swarm, take down colossal bosses, and build the fleet that finally ends it.</p>
       <div class="hero-cta">
         {appStore
           ? <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Download on iOS <span class="arrow">↗</span></a>
           : <span class="btn btn-primary ab-soon">Coming soon to the App Store</span>}
-        <a class="btn btn-ghost" href="mailto:kremenchuksh@gmail.com?subject=Afterburn">Get notified</a>
+        <a class="btn btn-ghost" href={discord} target="_blank" rel="noopener">Join the Discord <span class="arrow">↗</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ VIDEO ============ -->
+  <!-- ============ PROMO VIDEO ============ -->
   <section class="ab-section">
     <div class="container">
       <div class="ab-video">
-        <iframe src={ytSrc} title="Afterburn — gameplay preview" frameborder="0"
+        <iframe src={ytSrc} title="Afterburn — promo" frameborder="0"
           allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+      </div>
+      <a class="ab-watch mono" href={ytWatch} target="_blank" rel="noopener">Watch with sound on YouTube <span class="arrow">↗</span></a>
+
+      <div class="ab-numbers">
+        {numbers.map(n => (
+          <div class="ab-num"><span class="num">{n.num}</span><span class="lbl mono">{n.lbl}</span></div>
+        ))}
       </div>
     </div>
   </section>
@@ -73,7 +102,8 @@ const jsonLd = JSON.stringify({
       <div class="ab-grid">
         {features.map(f => (
           <div class="ab-card">
-            <div class="ab-emoji">{f.emoji}</div>
+            <svg class="ab-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
             <h3>{f.title}</h3>
             <p>{f.text}</p>
           </div>
@@ -83,13 +113,17 @@ const jsonLd = JSON.stringify({
   </section>
 
   <!-- ============ DOWNLOAD ============ -->
-  <section class="ab-section divider">
+  <section class="ab-section">
     <div class="container ab-download">
+      <img class="ab-icon ab-icon--small" src={icon} alt="" width="512" height="512" />
       <h2>Ready for launch<span class="dot">?</span></h2>
       <p>Afterburn is free to play on iPhone, with optional purchases and optional reward videos — never forced ads.</p>
-      {appStore
-        ? <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store <span class="arrow">↗</span></a>
-        : <span class="btn btn-primary ab-soon">Coming soon</span>}
+      <div class="hero-cta">
+        {appStore
+          ? <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store <span class="arrow">↗</span></a>
+          : <span class="btn btn-primary ab-soon">Coming soon</span>}
+        <a class="btn btn-ghost" href={discord} target="_blank" rel="noopener">Get launch news on Discord <span class="arrow">↗</span></a>
+      </div>
       <div class="ab-links mono">
         <a href={`${base}afterburn/privacy-policy/`}>Privacy policy</a>
         <a href={`${base}support/`}>Support</a>
@@ -100,42 +134,83 @@ const jsonLd = JSON.stringify({
 </BaseLayout>
 
 <style>
-  .ab-section { border-bottom: 1px solid var(--line); }
+  /* The icon's own colours: engine cyan and black-hole orange. */
+  .ab-section { border-bottom: 1px solid var(--line); --ab-cyan: #38c8ff; --ab-ember: #ff7a3d; }
+  .hero { --ab-cyan: #38c8ff; --ab-ember: #ff7a3d; }
+
   .ab-hero { position: relative; z-index: 1; text-align: center; padding: 88px 0 72px; }
-  .ab-icon {
-    width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 26px; display: block;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.55); border: 1px solid var(--line-2);
+  .ab-icon-wrap { position: relative; width: 132px; height: 132px; margin: 0 auto 30px; }
+  .ab-icon-wrap::before {
+    content: ''; position: absolute; inset: -46px; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle at 35% 60%, color-mix(in srgb, var(--ab-cyan) 45%, transparent), transparent 62%),
+                radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--ab-ember) 40%, transparent), transparent 60%);
+    filter: blur(22px); animation: ab-breathe 6s ease-in-out infinite;
   }
+  .ab-icon {
+    width: 132px; height: 132px; border-radius: 30px; display: block;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6); border: 1px solid var(--line-2);
+  }
+  .ab-icon--small { width: 72px; height: 72px; border-radius: 17px; margin: 0 auto 26px; }
   .ab-hero .kicker { display: block; margin-bottom: 20px; }
+  .ab-hero h1 { margin-inline: auto; } /* the shared hero h1 is a 16ch block pinned left — centre it */
   .ab-hero .lede { margin: 26px auto 0; max-width: 620px; }
-  .ab-hero .hero-cta { justify-content: center; margin-top: 36px; }
+  .ab-hero .hero-cta, .ab-download .hero-cta { justify-content: center; margin-top: 36px; }
   .ab-soon { cursor: default; }
 
   .ab-video {
-    position: relative; width: 100%; max-width: 1000px; margin: 72px auto;
-    aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
-    border: 1px solid var(--line-2); background: #000; box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    position: relative; width: 100%; max-width: 1100px; margin: 72px auto 0;
+    aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000;
+    border: 1px solid color-mix(in srgb, var(--ab-cyan) 30%, var(--line-2));
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 90px -20px color-mix(in srgb, var(--ab-cyan) 35%, transparent);
   }
   .ab-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .ab-watch {
+    display: table; margin: 18px auto 0; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); transition: color .15s ease;
+  }
+  .ab-watch:hover { color: var(--green); }
+
+  .ab-numbers {
+    display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 56px auto 72px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .ab-num { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 0; }
+  .ab-num + .ab-num { border-left: 1px solid var(--line); }
+  .ab-num .num { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.4vw, 52px); line-height: 1; letter-spacing: -0.02em; }
+  .ab-num .lbl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
   .ab-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
     background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 80px;
   }
-  .ab-card { background: var(--bg); padding: 40px 30px 44px; display: flex; flex-direction: column; gap: 12px; transition: background .2s ease; }
+  .ab-card { background: var(--bg); padding: 40px 32px 44px; display: flex; flex-direction: column; gap: 12px; transition: background .2s ease; }
   .ab-card:hover { background: var(--bg-2); }
-  .ab-emoji { font-size: 30px; line-height: 1; }
-  .ab-card h3 { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin: 4px 0 0; }
+  .ab-ic {
+    width: 44px; height: 44px; padding: 9px; border-radius: 12px; color: var(--green);
+    border: 1px solid var(--line-2); background: var(--green-dim); box-sizing: border-box;
+  }
+  .ab-card h3 { font-family: var(--serif); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; margin: 6px 0 0; }
   .ab-card p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
 
   .ab-download { text-align: center; padding-top: 88px; padding-bottom: 96px; }
   .ab-download h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: -0.02em; margin: 0; }
   .ab-download h2 .dot { color: var(--green); }
-  .ab-download p { font-size: 18px; color: var(--muted); max-width: 480px; margin: 22px auto 34px; }
-  .ab-links { display: flex; gap: 24px; justify-content: center; margin-top: 26px; font-size: 11px; }
+  .ab-download p { font-size: 18px; color: var(--muted); max-width: 480px; margin: 22px auto 0; }
+  .ab-links { display: flex; gap: 24px; justify-content: center; margin-top: 30px; font-size: 11px; }
   .ab-links a { color: var(--muted-2); transition: color .15s ease; }
   .ab-links a:hover { color: var(--green); }
 
+  @keyframes ab-breathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .ab-icon-wrap::before { animation: none; } }
+
   @media (max-width: 980px) { .ab-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .ab-grid { grid-template-columns: 1fr; } .ab-video { margin: 48px auto; } }
+  @media (max-width: 560px) {
+    .ab-grid { grid-template-columns: 1fr; }
+    .ab-video { margin-top: 48px; border-radius: 12px; }
+    .ab-numbers { grid-template-columns: 1fr 1fr; margin: 40px auto 56px; }
+    .ab-num:nth-child(3) { border-left: none; }
+    .ab-num:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .ab-icon-wrap, .ab-icon-wrap .ab-icon { width: 108px; height: 108px; }
+    .ab-icon-wrap .ab-icon { border-radius: 25px; }
+  }
 </style>

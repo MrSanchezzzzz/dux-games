@@ -539,6 +539,7 @@ body::before {
 }
 .contact .mail:hover { border-color: var(--green); }
 
+
 /* ============================================================
    FOOTER
    ============================================================ */
@@ -558,16 +559,22 @@ body::before {
   letter-spacing: 0.08em;
   color: var(--muted-2);
 }
-.footer .socials { display: flex; gap: 26px; }
-.footer .socials a {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* ---------- social icons (the footer's row) ---------- */
+.social-icons { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-icons a {
+  --s: 38px;
+  width: var(--s);
+  height: var(--s);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
   color: var(--muted);
-  transition: color .15s ease;
+  transition: color .15s ease, border-color .15s ease, transform .15s ease;
 }
-.footer .socials a:hover { color: var(--green); }
+.social-icons a:hover, .social-icons a:focus-visible { color: var(--green); border-color: var(--green); transform: translateY(-2px); }
+.social-icons svg { width: 17px; height: 17px; }
+@media (prefers-reduced-motion: reduce) { .social-icons a { transition: none; } .social-icons a:hover { transform: none; } }
 
 /* ============================================================
    BACK TO TOP

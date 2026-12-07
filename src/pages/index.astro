@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { socials, EMAIL } from '../socials.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const title = 'DUX Games — Indie Game Studio';
@@ -12,11 +13,8 @@ const jsonLd = JSON.stringify({
   "url": "https://mrsanchezzzzz.github.io/dux-games/",
   "logo": "https://mrsanchezzzzz.github.io/dux-games/assets/dux-logo-horizontal-white.png",
   "description": "Tiny independent game studio. Makers of WinCode 98.",
-  "email": "kremenchuksh@gmail.com",
-  "sameAs": [
-    "https://www.tiktok.com/@dux.games.studio",
-    "https://www.youtube.com/channel/UCeUAWALNZX2UwAhqMJMZ7Ww"
-  ]
+  "email": EMAIL,
+  "sameAs": socials.filter(s => s.name !== 'Discord').map(s => s.url) // profiles only: Discord is an invite, via a noindex redirect
 });
 ---
 <BaseLayout {title} {description} {canonical} {jsonLd}>
@@ -115,7 +113,7 @@ const jsonLd = JSON.stringify({
               <span class="tag">Coming soon</span>
             </div>
             <h3>Afterburn</h3>
-            <p>An arcade space shooter where gravity is a weapon and fuel is life. Slingshot around planets, take down colossal Swarm bosses and build your own fleet.</p>
+            <p>An arcade space shooter where gravity is a weapon and fuel is life. Ride planet orbits to pick up speed, take down colossal Swarm bosses and build your own fleet.</p>
             <div class="game-foot">
               <span class="btn btn-ghost">Learn more <span class="arrow">↗</span></span>
               <span class="platform">Coming soon · iOS · App Store</span>
@@ -194,7 +192,7 @@ const jsonLd = JSON.stringify({
       <div class="container">
         <div class="contact-inner reveal">
           <h2>Let's talk ducks<span class="dot">.</span></h2>
-          <a class="mail" href="mailto:kremenchuksh@gmail.com">kremenchuksh@gmail.com</a>
+          <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
       </div>
     </section>

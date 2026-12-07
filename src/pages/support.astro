@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { socials } from '../socials.js';
+const discord = socials.find(s => s.name === 'Discord').url;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const title = 'Support — DUX Games';
@@ -20,6 +22,7 @@ const canonical = 'https://mrsanchezzzzz.github.io/dux-games/support/';
             <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
+        <a href={discord} class="btn btn-ghost" target="_blank" rel="noopener">Ask on Discord <span class="arrow">↗</span></a>
       </div>
     </div>
   </section>
