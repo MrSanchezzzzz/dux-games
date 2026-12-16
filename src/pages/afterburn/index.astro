@@ -4,11 +4,10 @@ import { socials } from '../../socials.js';
 const discord = socials.find(s => s.name === 'Discord').url;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-// ponytail: no App Store link yet — swap `appStore` in (and the CTA text) the day Afterburn goes live.
-const appStore = null;
+const appStore = 'https://apps.apple.com/app/afterburn-space-shooter/id6835563158';
 
 const title = 'Afterburn — arcade space shooter for iPhone & iPad — DUX Games';
-const description = 'Afterburn is an arcade space shooter for iPhone and iPad: ride planet orbits, manage your fuel, beat 14 colossal Swarm bosses. Coming soon.';
+const description = 'Afterburn is an arcade space shooter for iPhone and iPad: ride planet orbits, manage your fuel, beat 14 colossal Swarm bosses. Free to play.';
 const canonical = 'https://mrsanchezzzzz.github.io/dux-games/afterburn/';
 const icon = `${base}assets/afterburn-icon.png`;
 // A 1200×630 share card (X / Discord / iMessage crop a square icon badly); the icon stays the JSON-LD image.
@@ -67,9 +66,7 @@ const jsonLd = JSON.stringify({
       <h1>The Swarm is <em>coming.</em></h1>
       <p class="lede">An arcade space shooter where gravity is a weapon and fuel is life. Fight through ten chapters of the Swarm, take down colossal bosses, and build the fleet that finally ends it.</p>
       <div class="hero-cta">
-        {appStore
-          ? <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Download on iOS <span class="arrow">↗</span></a>
-          : <span class="btn btn-primary ab-soon">Coming soon to the App Store</span>}
+        <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Download on iOS <span class="arrow">↗</span></a>
         <a class="btn btn-ghost" href={discord} target="_blank" rel="noopener">Join the Discord <span class="arrow">↗</span></a>
       </div>
     </div>
@@ -119,10 +116,8 @@ const jsonLd = JSON.stringify({
       <h2>Ready for launch<span class="dot">?</span></h2>
       <p>Afterburn is free to play on iPhone and iPad, with optional purchases and optional reward videos — never forced ads.</p>
       <div class="hero-cta">
-        {appStore
-          ? <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store <span class="arrow">↗</span></a>
-          : <span class="btn btn-primary ab-soon">Coming soon</span>}
-        <a class="btn btn-ghost" href={discord} target="_blank" rel="noopener">Get launch news on Discord <span class="arrow">↗</span></a>
+        <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href={discord} target="_blank" rel="noopener">Join the Discord <span class="arrow">↗</span></a>
       </div>
       <div class="ab-links mono">
         <a href={`${base}afterburn/privacy-policy/`}>Privacy policy</a>
@@ -155,7 +150,6 @@ const jsonLd = JSON.stringify({
   .ab-hero h1 { margin-inline: auto; } /* the shared hero h1 is a 16ch block pinned left — centre it */
   .ab-hero .lede { margin: 26px auto 0; max-width: 620px; }
   .ab-hero .hero-cta, .ab-download .hero-cta { justify-content: center; margin-top: 36px; }
-  .ab-soon { cursor: default; }
 
   .ab-video {
     position: relative; width: 100%; max-width: 1100px; margin: 72px auto 0;
