@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1180" />
 <title>Privacy Policy — WinCode 98</title>
-<meta name="description" content="Privacy policy for WinCode 98 iOS game. Anonymous analytics collected via Firebase only after consent. Game progress stored locally on your device." />
+<meta name="description" content="Privacy policy for WinCode 98 (iOS and Android). Game progress is stored on your device. Analytics, crash reports and optional rewarded ads by Google; in the EU/EEA, UK and Switzerland analytics and ads start only after you choose." />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="DUX Games" />
 <meta name="theme-color" content="#008080" />
@@ -363,13 +363,14 @@
         <h1>Privacy Policy</h1>
         <div class="doc-meta">
           App: <strong>WinCode 98</strong> &nbsp;·&nbsp;
+          Platforms: <strong>iOS, Android</strong> &nbsp;·&nbsp;
           Effective date: <strong>May 9, 2026</strong> &nbsp;·&nbsp;
-          Last updated: <strong>December 20, 2026</strong>
+          Last updated: <strong>December 24, 2026</strong>
         </div>
 
         <div class="callout green">
           <span class="c-ico">✔</span>
-          <div><strong>Short version:</strong> The App uses Google services for analytics, crash reports and optional rewarded ads, and Apple services for Game Center and the optional WinCode 98 Pro purchase. <strong>In the EU/EEA, UK and Switzerland</strong>, analytics and ads start only after you make a choice in the consent form. <strong>Everywhere else</strong>, analytics and ads are on by default and you can turn analytics off in Settings. Your game progress stays on your device. No accounts. No cloud save. We don't sell your data.</div>
+          <div><strong>Short version:</strong> The App uses Google services for analytics, crash reports and optional rewarded ads, and the store you got it from (Apple App Store or Google Play) for the optional WinCode 98 Pro purchase; on iOS it can also use Apple's Game Center. <strong>In the EU/EEA, UK and Switzerland</strong>, analytics and ads start only after you make a choice in the consent form. <strong>Everywhere else</strong>, analytics and ads are on by default and you can turn analytics off in Settings. Your game progress stays on your device (and in your own device backup, if you use one). No accounts of ours. No servers of ours. We don't sell your data.</div>
         </div>
 
         <div class="toc">
@@ -379,7 +380,7 @@
             <li><a href="#data-collected">Data We Collect</a></li>
             <li><a href="#local-storage">Local Storage</a></li>
             <li><a href="#third-parties">Third-Party Services</a></li>
-            <li><a href="#app-store">Apple App Store</a></li>
+            <li><a href="#app-store">App Stores (Apple and Google)</a></li>
             <li><a href="#gdpr">EU/EEA, UK &amp; Swiss Users (GDPR)</a></li>
             <li><a href="#withdraw-consent">How to Withdraw Consent</a></li>
             <li><a href="#children">Children's Privacy</a></li>
@@ -393,7 +394,7 @@
         <!-- 1 -->
         <h2 id="overview">1. Overview</h2>
         <p>
-          <strong>WinCode 98</strong> ("the App", "we", "our") is a mobile idle game developed by <strong>DUX Games Studio</strong>, an independent solo developer. This Privacy Policy explains what information the App accesses, how it is used, and how it is stored.
+          <strong>WinCode 98</strong> ("the App", "we", "our") is a mobile idle game developed by <strong>DUX Games Studio</strong>, an independent solo developer. This Privacy Policy explains what information the App accesses, how it is used, and how it is stored. It covers the App on iPhone and iPad (iOS) and on Android phones and tablets; where the two differ, we say so.
         </p>
         <p>
           The game itself works on your device and keeps your progress there. We do not operate our own servers, do not require accounts, and do not receive your data directly. Some data is processed by the third-party services described in Section 4 (Google and Apple).
@@ -404,21 +405,27 @@
 
         <p>Depending on your region and choices (see Sections 4 and 6), the following data may be processed through third-party services:</p>
         <ul>
-          <li><strong>App usage events</strong> (Firebase Analytics) — for example levels reached, eras completed, upgrades bought, tasks claimed and rewarded ads offered or watched — together with an app instance identifier, device model, iOS version, app version, language and approximate country. Purchases are not sent to analytics.</li>
-          <li><strong>Crash reports</strong> (Firebase Crashlytics) — technical details of a crash: stack trace, device model, iOS and app version, a random installation identifier and the names of recent in-app events.</li>
-          <li><strong>Advertising data</strong> (Google AdMob) — device and ad-interaction information Google needs to show and measure ads.</li>
-          <li><strong>Game Center data</strong> (Apple, only if you sign in to Game Center) — your achievements and leaderboard scores.</li>
+          <li><strong>App usage events</strong> (Firebase Analytics) — for example levels reached, eras completed, upgrades bought, tasks claimed and rewarded ads offered or watched — together with an app instance identifier (and, on iOS, Apple's vendor identifier, IDFV), device model, operating system version, app version, language and approximate country. Purchases are not sent to analytics.</li>
+          <li><strong>Crash reports</strong> (Firebase Crashlytics) — technical details of a crash, or of a save file the App could not read: stack trace or error text, device model, operating system and app version, a random installation identifier and the names of recent in-app events.</li>
+          <li><strong>Advertising data</strong> (Google AdMob) — information Google needs to show and measure ads and to prevent fraud: your IP address (which can show your approximate location), device information and identifiers, your interactions with ads, and technical diagnostics.</li>
+          <li><strong>Game Center data</strong> (iOS only; Apple, only if you sign in to Game Center) — your achievements and leaderboard scores.</li>
         </ul>
         <p>The App does <strong>not</strong> collect:</p>
         <ul>
           <li>Your name, email address, or any contact information</li>
-          <li>Your precise location</li>
+          <li>Your precise location (the App never asks for location access)</li>
           <li>Your contacts, photos, microphone, or camera</li>
           <li>Your browsing history or behavior on other apps or websites</li>
           <li>Any biometric, health, or sensitive data</li>
-          <li>Any payment information — the WinCode 98 Pro purchase is processed entirely by Apple; we never see your payment details</li>
+          <li>Any payment information — the WinCode 98 Pro purchase is processed entirely by Apple or Google; we never see your payment details</li>
         </ul>
-        <p>Regarding advertising identifiers: the device's <strong>IDFA (Identifier for Advertisers)</strong> is accessible only if you allow it in the iOS "Allow Tracking" (ATT) prompt, which appears the first time you tap a "Watch Ad" button. If you decline or have not been asked, the IDFA is not accessible to the App or to any SDK. Firebase Analytics does not use the IDFA.</p>
+        <p>Your device also has an <strong>advertising identifier</strong>, which you control:</p>
+        <ul>
+          <li><strong>iOS — IDFA (Identifier for Advertisers):</strong> accessible only if you allow it in the iOS "Allow Tracking" (ATT) prompt, which the App shows when you first start it, before any ad is requested (if iOS could not show it then, it appears the first time you tap "Watch Ad"). If you decline or have not been asked, the IDFA is not accessible to the App or to any SDK.</li>
+          <li><strong>Android — advertising ID:</strong> used by Google AdMob to show and measure ads. Android has no prompt like the one on iOS; you can reset or delete the advertising ID in your Android settings at any time (see Section 7), and in the EU/EEA, UK and Switzerland no ads are requested before you make a choice in the consent form.</li>
+        </ul>
+        <p>Firebase Analytics does not use the advertising ID on Android. On iOS it can use the IDFA only if you allowed tracking in the ATT prompt and analytics is on. If you own WinCode 98 Pro, the App does not load ads.</p>
+        <p>The Google services in the App send their data over encrypted connections (HTTPS).</p>
 
         <!-- 3 -->
         <h2 id="local-storage">3. Local Storage</h2>
@@ -434,19 +441,24 @@
           <li>In-game sound and music settings</li>
         </ul>
         <p>
-          A few preferences are kept in the App's local settings: whether analytics is on, your daily reward reminder choice, your theme, and whether WinCode 98 Pro is unlocked (Apple confirms the purchase on your device). Google's consent form stores your consent choice on your device as well.
+          A few preferences are kept in the App's local settings: whether analytics is on, your daily reward reminder choice, your theme, and whether WinCode 98 Pro is unlocked (the App Store or Google Play confirms the purchase). Google's consent form stores your consent choice on your device as well.
         </p>
         <p>
-          This data never leaves your device. It is not uploaded to any server, not shared with any third party, and not accessible by us. If you delete the App, all local save data is permanently removed.
+          We do not upload this data anywhere: it is not sent to any server of ours, not shared with any third party, and not accessible by us. If you delete the App, the save data on that device is removed.
         </p>
+        <p>The only copy that can leave your device is your own backup, which you control in your device settings:</p>
+        <ul>
+          <li><strong>iOS:</strong> if you back up your device to iCloud or a computer, the backup can include the App's data.</li>
+          <li><strong>Android:</strong> if backup is on, Android can include the game save file in the backup kept in your Google Account, so your progress comes back on a new phone or after a reinstall. The App lets Android back up only the save file — not your consent choices, preferences or any identifiers.</li>
+        </ul>
         <div class="callout">
           <span class="c-ico">ℹ</span>
-          <div>The App stores a local UTC timestamp to calculate how much offline income you earned while the app was closed. This timestamp is stored only on your device and is never transmitted.</div>
+          <div>The App stores a local UTC timestamp to calculate how much offline income you earned while the app was closed. This timestamp is part of the save file and is never sent to us or to any third-party service.</div>
         </div>
 
         <!-- 4 -->
         <h2 id="third-parties">4. Third-Party Services</h2>
-        <p>The App uses services from Google and Apple. What is active depends on your region:</p>
+        <p>The App uses services from Google and, on iOS, Apple. What is active depends on your region:</p>
         <ul>
           <li><strong>EU/EEA, UK and Switzerland:</strong> Google's consent form appears on first launch. Firebase Analytics collects nothing and no ads are requested until you make a choice, and both then follow that choice.</li>
           <li><strong>Everywhere else:</strong> Firebase Analytics and AdMob are on by default. You can turn analytics off at any time — see Section 7.</li>
@@ -455,13 +467,13 @@
 
         <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.1 Firebase Analytics (Google)</h3>
         <p>
-          Firebase Analytics records <strong>in-game events</strong> such as the ones listed in Section 2. They are tied to a random app instance identifier, not to your name, email or Apple ID, and we do not try to identify you from them. Google derives an approximate country from your IP address; Analytics does not store the IP address itself. You can turn Analytics off at any time in <strong>Settings → Analytics</strong>.
+          Firebase Analytics records <strong>in-game events</strong> such as the ones listed in Section 2. They are tied to a random app instance identifier, not to your name, email, Apple ID or Google Account, and we do not try to identify you from them. Google derives an approximate country from your IP address; Analytics does not store the IP address itself. You can turn Analytics off at any time in <strong>Settings → Analytics</strong>.
         </p>
         <p>Firebase Analytics is operated by Google LLC. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for details.</p>
 
         <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.2 Firebase Crashlytics (Google)</h3>
         <p>
-          If the App crashes, Crashlytics sends a crash report (see Section 2) so we can fix the problem. Crash reports contain no game progress, name, email or Apple ID.
+          If the App crashes or cannot read its save file, Crashlytics sends a report (see Section 2) so we can fix the problem. Crash reports contain no name, email, Apple ID or Google Account, and not your save file.
         </p>
         <p>Crashlytics is operated by Google LLC. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a> for details.</p>
 
@@ -470,31 +482,35 @@
           The App shows <strong>rewarded video ads</strong> via Google AdMob. Watching a rewarded ad is always optional and starts only when you tap "Watch Ad". WinCode 98 Pro removes ads.
         </p>
         <ul>
-          <li><strong>With ATT permission (iOS "Allow Tracking" accepted):</strong> AdMob may use your IDFA to show personalized ads.</li>
-          <li><strong>Without ATT permission:</strong> the IDFA is not accessed; ads may be less relevant to you.</li>
-          <li><strong>EU/EEA, UK and Switzerland:</strong> ads follow your choice in the consent form; if you don't consent to personalized ads, Google shows non-personalized or limited ads.</li>
+          <li><strong>iOS, with ATT permission ("Allow Tracking" accepted):</strong> AdMob may use your IDFA to show personalized ads.</li>
+          <li><strong>iOS, without ATT permission:</strong> the IDFA is not accessed; ads may be less relevant to you.</li>
+          <li><strong>Android:</strong> AdMob may use your advertising ID to show personalized ads. If you delete the advertising ID in your Android settings, it is no longer available to the App or to AdMob.</li>
+          <li><strong>EU/EEA, UK and Switzerland (both platforms):</strong> ads follow your choice in the consent form; if you don't consent to personalized ads, Google shows non-personalized or limited ads.</li>
         </ul>
         <p>AdMob is operated by Google LLC. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use its services</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for details.</p>
 
-        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.4 Apple Game Center</h3>
+        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.4 Apple Game Center (iOS only)</h3>
         <p>
-          Game Center is optional; the App offers it after your first few minutes of play. If you sign in, the App reports your achievements and your scores on three leaderboards (lines of code written all-time and this week, and your fastest run through the Machine Code Era) to Apple. Leaderboards show your Game Center name to other players according to your Game Center settings. Game Center is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>; we do not receive your Apple ID.
+          Game Center is optional; the App offers it after your first few minutes of play. If you sign in, the App reports your achievements and your scores on three leaderboards (lines of code written all-time and this week, and your fastest run through the Machine Code Era) to Apple. Leaderboards show your Game Center name to other players according to your Game Center settings. Game Center is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>; we do not receive your Apple ID. On Android, achievements are kept only in the game itself.
         </p>
 
         <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.5 In-App Purchase — WinCode 98 Pro</h3>
         <p>
-          WinCode 98 Pro is an optional one-time purchase made through Apple. Apple processes the payment; the App only checks on your device, through Apple's StoreKit, whether Pro is unlocked. We never receive your payment details, and purchases are not sent to analytics.
+          WinCode 98 Pro is an optional one-time purchase made through the Apple App Store (iOS) or Google Play (Android). Apple or Google processes the payment; the App only asks the store, through Apple's StoreKit or Google Play Billing, whether Pro is unlocked. We never receive your payment details, and purchases are not sent to analytics.
         </p>
 
         <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.6 Daily Reward Reminders</h3>
         <p>
-          If you allow notifications, the App schedules daily reward reminders on your device. They are local notifications: nothing is sent to a server, and you can turn them off in Settings or in iOS Settings at any time.
+          If you allow notifications, the App schedules daily reward reminders on your device. They are local notifications: nothing is sent to a server, and you can turn them off in the App's Settings or in your device's notification settings at any time.
         </p>
 
         <!-- 5 -->
-        <h2 id="app-store">5. Apple App Store</h2>
+        <h2 id="app-store">5. App Stores (Apple and Google)</h2>
         <p>
-          The App is distributed through the Apple App Store. Apple may collect certain data independently when you download apps or make purchases — such as your Apple ID, device identifiers, and purchase history. This data collection is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>, not ours. We have no access to this data.
+          The App is distributed through the Apple App Store (iOS) and Google Play (Android). Apple and Google may collect certain data independently when you download apps or make purchases — such as your Apple ID or Google Account, device identifiers, and purchase history. This is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>, not ours. We have no access to your account or payment data; the stores show us only sales and download reports.
+        </p>
+        <p>
+          The App may occasionally show the store's own rating card. Your rating and review go to Apple or Google, not to us directly.
         </p>
 
         <!-- 6 -->
@@ -516,9 +532,10 @@
         <ul>
           <li><strong>EU/EEA, UK and Switzerland:</strong> <em>Settings → Privacy Options</em> inside the App — opens Google's consent form.</li>
           <li><strong>All users (analytics):</strong> <em>Settings → Analytics</em> — set to OFF to stop Firebase Analytics collection.</li>
-          <li><strong>All users (ad tracking):</strong> <em>iOS Settings → Privacy &amp; Security → Tracking → WinCode 98</em> — turn off to revoke ATT permission.</li>
-          <li><strong>Reminders:</strong> <em>Settings → Daily reward reminder</em> inside the App, or <em>iOS Settings → Notifications → WinCode 98</em>.</li>
-          <li><strong>Game Center:</strong> sign out in <em>iOS Settings → Game Center</em>.</li>
+          <li><strong>iOS (ad tracking):</strong> <em>iOS Settings → Privacy &amp; Security → Tracking → WinCode 98</em> — turn off to revoke ATT permission.</li>
+          <li><strong>Android (advertising ID):</strong> <em>Android Settings → Google → Ads</em> (on some devices: <em>Settings → Privacy → Ads</em>) — reset or delete your advertising ID.</li>
+          <li><strong>Reminders:</strong> <em>Settings → Daily reward reminder</em> inside the App, or <em>iOS Settings → Notifications → WinCode 98</em> / <em>Android Settings → Apps → WinCode 98 → Notifications</em>.</li>
+          <li><strong>Game Center (iOS):</strong> sign out in <em>iOS Settings → Game Center</em>.</li>
         </ul>
 
         <!-- 8 -->
@@ -536,7 +553,7 @@
           Firebase Analytics event data is kept for <strong>up to 14 months</strong> and then deleted automatically. Crashlytics crash reports are kept for <strong>90 days</strong>.
         </p>
         <p>
-          Your local game save data is stored on your device until you reset progress or uninstall the App.
+          Your local game save data is stored on your device until you reset progress or uninstall the App. Copies in your own iCloud, computer or Google backup are kept and deleted under the settings of that service.
         </p>
         <p>
           To request deletion of analytics data associated with your use of the App, contact us at <a href="mailto:kremenchuksh@gmail.com">kremenchuksh@gmail.com</a>.
@@ -548,23 +565,23 @@
           For data processed through Firebase, you may request access, correction, or deletion by contacting us. Because this data is tied only to a random identifier, we may need information from you (such as your app instance identifier) to find records belonging to you.
         </p>
         <p>
-          Your local game save data is stored entirely on your own device and is under your full control:
+          Your game save data is stored on your own device (and in your own backup, if you use one) and is under your full control:
         </p>
         <ul>
-          <li><strong>To delete your data:</strong> Use the "Reset Progress" option in the App's Settings screen, or uninstall the App.</li>
-          <li><strong>To back up your data:</strong> Use your device's standard backup features (iCloud device backup).</li>
+          <li><strong>To delete your data:</strong> Use the "Reset Progress" option in the App's Settings screen, or uninstall the App. If you use device backup, you can delete the backup in your iCloud or Google Account settings.</li>
+          <li><strong>To back up your data:</strong> Use your device's standard backup features (iCloud or computer backup on iOS, Google backup on Android).</li>
         </ul>
         <p>
-          If you have questions about data that Apple may hold in connection with App Store downloads, purchases or Game Center, please contact Apple directly.
+          If you have questions about data that Apple or Google may hold in connection with store downloads, purchases or Game Center, please contact Apple or Google directly.
         </p>
 
         <!-- 11 -->
         <h2 id="changes">11. Changes to This Policy</h2>
         <p>
-          We may update this Privacy Policy when new features are added. Changes will be published here and reflected in the App Store update notes before taking effect.
+          We may update this Privacy Policy when new features are added. Changes will be published here and reflected in the update notes on the App Store and Google Play before taking effect.
         </p>
         <p>
-          Continued use of the App after a policy update constitutes acceptance of the updated policy. If changes are material, we will make reasonable effort to notify you through the App Store update description.
+          Continued use of the App after a policy update constitutes acceptance of the updated policy. If changes are material, we will make reasonable effort to notify you through the update description in the store.
         </p>
         <p>
           The "Last updated" date at the top of this document shows when it was last changed.
@@ -586,7 +603,7 @@
 
         <hr/>
         <p style="font-size:13px; color:var(--shadow);">
-          This privacy policy was last reviewed and updated on December 20, 2026.<br/>
+          This privacy policy was last reviewed and updated on December 24, 2026.<br/>
           WinCode 98 — © 2026 All rights reserved.
         </p>
 
