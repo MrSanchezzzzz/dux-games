@@ -1,0 +1,54 @@
+---
+import { games } from '../games.js';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+{games.map(g => (
+  <section class={`band band-${g.id}`} id={g.id}>
+    <div class="container band-inner">
+      <a class="band-art" href={`${base}${g.href}`} tabindex="-1" aria-hidden="true">
+        {g.art.map(src => <img src={`${base}assets/${src}`} alt="" loading="lazy" />)}
+      </a>
+      <div class="band-copy">
+        <p class="band-kind"><img src={`${base}assets/ducks/${g.duck}.svg`} alt="" width="346" height="256" />{g.kind}</p>
+        <h2>{g.name}</h2>
+        <p>{g.blurb}</p>
+        <div class="btns">
+          <a class="btn btn-primary" href={`${base}${g.href}`}>Meet {g.name}</a>
+          <a class="btn btn-ghost" href={g.store} target="_blank" rel="noopener" aria-label={`${g.name} on the App Store`}>App Store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+))}
+
+<style>
+  .band { padding: clamp(56px, 7vw, 104px) 0; overflow: hidden; background: var(--bg); color: var(--ink); }
+  .band-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .band:nth-of-type(even) .band-art { order: 1; }
+  .band h2 { font-size: clamp(40px, 6vw, 76px); }
+  .band-copy > p { font-size: 18px; line-height: 1.55; max-width: 34em; margin: 18px 0 0; }
+  .band-copy .band-kind { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 0 0 14px -14px; }
+  .band-kind img { width: 84px; height: auto; }
+
+  /* Each game keeps its own world's colours. */
+  .band-wincode   { --bg: #007878; --ink: #F3FFFE; --btn: #D9D5CB; --btn-ink: #10231D; }
+  .band-diggy     { --bg: #FFE3A8; --ink: #43210C; --btn: #7A3A12; --btn-ink: #FFF3DC; }
+  .band-afterburn { --bg: #0A1328; --ink: #EAF6FF; --btn: #1EE0F0; --btn-ink: #06182B; }
+
+  .band-wincode .band-art { display: flex; justify-content: center; align-items: center; }
+  .band-wincode .band-art img { width: 37%; border-radius: 22px; transition: transform .3s ease; }
+  .band-wincode .band-art img:nth-child(1) { transform: translateX(14%) rotate(-7deg); }
+  .band-wincode .band-art img:nth-child(2) { z-index: 1; box-shadow: 0 18px 44px rgba(3, 60, 57, .45); }
+  .band-wincode .band-art img:nth-child(3) { transform: translateX(-14%) rotate(7deg); }
+  .band-wincode .band-art:hover img:nth-child(1) { transform: translateX(6%) rotate(-10deg); }
+  .band-wincode .band-art:hover img:nth-child(3) { transform: translateX(-6%) rotate(10deg); }
+  .band-diggy .band-art img { width: 100%; border-radius: 26px; }
+  .band-afterburn .band-art { display: flex; justify-content: center; }
+  .band-afterburn .band-art img { width: min(100%, 480px); border-radius: 23%; }
+
+  @media (max-width: 820px) {
+    .band-inner { grid-template-columns: minmax(0, 1fr); }
+    .band:nth-of-type(even) .band-art { order: 0; }
+    .band-afterburn .band-art img { width: 72%; }
+  }
+</style>

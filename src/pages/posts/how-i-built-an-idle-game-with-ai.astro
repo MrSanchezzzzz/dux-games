@@ -307,16 +307,16 @@ const xpEndY = xy(xpAt(20));
 
 <style>
   .chart-fig svg { width: 92%; display: block; margin: 20px 0 8px; }
-  .chart-fig .grid { stroke: rgba(255, 255, 255, 0.07); }
-  .chart-fig .axis { stroke: var(--line-2); }
+  .chart-fig .grid { stroke: var(--line); }
+  .chart-fig .axis { stroke: var(--muted); }
   .chart-fig .tick, .chart-fig .end-val, .chart-fig .readout { font: 12px var(--mono); fill: var(--muted); }
   .chart-fig .axis-label { font: 13px var(--sans); fill: var(--muted); transition: opacity 0.15s; }
   .chart-fig .end-name, .chart-fig .legend text { font: 13px var(--sans); fill: var(--ink); }
-  .chart-fig .line-curve { stroke: var(--green); stroke-width: 2; fill: none; }
-  .chart-fig .line-exp { stroke: #c98500; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
-  .chart-fig .dot-curve { fill: var(--green); stroke: var(--bg-2); stroke-width: 2; }
-  .chart-fig .dot-exp { fill: #c98500; stroke: var(--bg-2); stroke-width: 2; }
-  .chart-fig .cross-line { stroke: rgba(255, 255, 255, 0.25); stroke-dasharray: 3 3; }
+  .chart-fig .line-curve { stroke: var(--accent); stroke-width: 2; fill: none; }
+  .chart-fig .line-exp { stroke: #C2500A; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+  .chart-fig .dot-curve { fill: var(--accent); stroke: var(--bg-2); stroke-width: 2; }
+  .chart-fig .dot-exp { fill: #C2500A; stroke: var(--bg-2); stroke-width: 2; }
+  .chart-fig .cross-line { stroke: var(--muted); stroke-dasharray: 3 3; }
   .chart-fig .readout { fill: var(--ink); }
 </style>
 
