@@ -12,6 +12,7 @@ export const games = [
   {
     id: 'diggy', name: 'Diggy Days', href: 'diggy-days/', duck: 'diggy',
     store: 'https://apps.apple.com/app/diggy-days-treasure-digger/id6802410647',
+    play: 'https://play.google.com/store/apps/details?id=com.alex.diggydays',
     blurb: 'Dig into history. Blast through ancient ground, unearth relics and buried treasure, master your tools and explore lost lands — one swing of the pickaxe at a time.',
     kind: 'Treasure digging',
     art: ['diggy-days-banner.webp'],

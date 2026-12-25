@@ -3,9 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const appStore = 'https://apps.apple.com/app/diggy-days-treasure-digger/id6802410647';
+const googlePlay = 'https://play.google.com/store/apps/details?id=com.alex.diggydays';
 
 const title = 'Diggy Days: Treasure Digger — DUX Games';
-const description = 'Dig into history. Blast through ancient ground, unearth relics and treasure, master your tools and explore lost lands. A pixel-art treasure-digging game for iOS — free to play.';
+const description = 'Dig into history. Blast through ancient ground, unearth relics and treasure, master your tools and explore lost lands. A pixel-art treasure-digging game for iOS and Android — free to play.';
 const canonical = 'https://mrsanchezzzzz.github.io/dux-games/diggy-days/';
 const ogImage = `${import.meta.env.SITE}${base}assets/og/diggy-days.jpg`;
 
@@ -24,7 +25,7 @@ const jsonLd = JSON.stringify({
   "name": "Diggy Days: Treasure Digger",
   "description": "A pixel-art treasure-digging game. Blast through ancient ground, unearth relics and treasure, upgrade your tools, and explore lost lands.",
   "applicationCategory": "GameApplication",
-  "operatingSystem": "iOS",
+  "operatingSystem": "iOS, Android",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "screenshot": [1, 2, 3, 4, 5].map(n => `${import.meta.env.SITE}${shot(n)}`),
   "image": ogImage,
@@ -41,7 +42,8 @@ const jsonLd = JSON.stringify({
         <h1>Dig into history.</h1>
         <p class="lede">Uncover the past, become legend. Blast through ancient ground, haul up relics and buried treasure, upgrade your gear and explore lost lands — one swing of the pickaxe at a time.</p>
         <div class="btns">
-          <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store</a>
+          <a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">App Store</a>
+        <a class="btn btn-primary" href={googlePlay} target="_blank" rel="noopener">Google Play</a>
           <a class="btn btn-ghost" href="#screens">See the dig site</a>
         </div>
       </div>
@@ -77,8 +79,9 @@ const jsonLd = JSON.stringify({
       <img src={`${base}assets/ducks/diggy.svg`} alt="" width="346" height="256" />
       <div>
       <h2 class="section-title">Ready to dig?</h2>
-      <p class="lede">Diggy Days: Treasure Digger is out now on the App Store. Free to play on iPhone.</p>
-      <div class="btns"><a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">Get it on the App Store</a></div>
+      <p class="lede">Diggy Days: Treasure Digger is out now on the App Store and Google Play. Free to play on iPhone and Android.</p>
+      <div class="btns"><a class="btn btn-primary" href={appStore} target="_blank" rel="noopener">App Store</a>
+        <a class="btn btn-primary" href={googlePlay} target="_blank" rel="noopener">Google Play</a></div>
       <p class="legal"><a href={`${base}diggy-days/privacy-policy/`}>Privacy policy</a><a href={`${base}diggy-days/terms-of-service/`}>Terms of service</a><a href={`${base}support/`}>Support</a></p>
       </div>
     </div>

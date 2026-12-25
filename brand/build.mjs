@@ -75,8 +75,8 @@ const ducklings = {
   wincode: () => beak + clipD(`<path d="M0 0H200V200H0Z" fill="#EFE3CB"/><path d="M0 146H200V200H0Z" fill="#CDBD9C"/>`) +
     `<rect x="26" y="24" width="132" height="102" rx="16" fill="#0E2B25"/><path d="M98 50h24v34h-24z" fill="#4DF06B"/><path d="M52 96h26v10h-26z" fill="#4DF06B" opacity=".55"/>` +
     `<path d="M24 164h64v9h-64z" fill="#8E8062"/><circle cx="116" cy="168" r="6" fill="#2FCB52"/>`,
-  // the digger: hat and red neckerchief
-  diggy: () => beak + clipD(`<path d="M0 0H200V200H0Z" fill="#C97B38"/><path d="M0 142H200V160H0Z" fill="#E0402F"/><path d="M0 160H200V200H0Z" fill="#8A4B1F"/>`) +
+  // the digger: hat and red neckerchief (the head starts under the brim, so no corner shows behind the crown)
+  diggy: () => beak + clipD(`<path d="M0 38H200V200H0Z" fill="#C97B38"/><path d="M0 142H200V160H0Z" fill="#E0402F"/><path d="M0 160H200V200H0Z" fill="#8A4B1F"/>`) +
     `<circle cx="118" cy="78" r="18" fill="${C.down}"/><circle cx="123" cy="78" r="8.5" fill="${C.ink}"/>` +
     `<path d="M22 30C22 -26 44 -52 74 -44C88 -40 98 -40 112 -46C140 -54 164 -22 168 30Z" fill="#6A3B1A"/><path d="M20 8H166L170 32H18Z" fill="#3A1E0C"/>` +
     `<path d="M-34 34C-8 22 40 26 92 26C150 26 196 20 222 32C214 52 160 52 96 52C36 52 -20 54 -34 34Z" fill="#7C4822"/>`,

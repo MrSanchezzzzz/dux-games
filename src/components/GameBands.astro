@@ -15,6 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <div class="btns">
           <a class="btn btn-primary" href={`${base}${g.href}`}>Meet {g.name}</a>
           <a class="btn btn-ghost" href={g.store} target="_blank" rel="noopener" aria-label={`${g.name} on the App Store`}>App Store</a>
+          {g.play && <a class="btn btn-ghost" href={g.play} target="_blank" rel="noopener" aria-label={`${g.name} on Google Play`}>Google Play</a>}
         </div>
       </div>
     </div>
