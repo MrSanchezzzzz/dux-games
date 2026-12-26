@@ -365,12 +365,12 @@
           App: <strong>WinCode 98</strong> &nbsp;·&nbsp;
           Platforms: <strong>iOS, Android</strong> &nbsp;·&nbsp;
           Effective date: <strong>May 9, 2026</strong> &nbsp;·&nbsp;
-          Last updated: <strong>December 24, 2026</strong>
+          Last updated: <strong>December 26, 2026</strong>
         </div>
 
         <div class="callout green">
           <span class="c-ico">✔</span>
-          <div><strong>Short version:</strong> The App uses Google services for analytics, crash reports and optional rewarded ads, and the store you got it from (Apple App Store or Google Play) for the optional WinCode 98 Pro purchase; on iOS it can also use Apple's Game Center. <strong>In the EU/EEA, UK and Switzerland</strong>, analytics and ads start only after you make a choice in the consent form. <strong>Everywhere else</strong>, analytics and ads are on by default and you can turn analytics off in Settings. Your game progress stays on your device (and in your own device backup, if you use one). No accounts of ours. No servers of ours. We don't sell your data.</div>
+          <div><strong>Short version:</strong> The App uses Google services for analytics, crash reports and optional rewarded ads, and the store you got it from (Apple App Store or Google Play) for the optional WinCode 98 Pro purchase; on iOS it can also use Apple's Game Center, and on Android Google Play Games. <strong>In the EU/EEA, UK and Switzerland</strong>, analytics and ads start only after you make a choice in the consent form. <strong>Everywhere else</strong>, analytics and ads are on by default and you can turn analytics off in Settings. Your game progress stays on your device (and in your own device backup, if you use one). No accounts of ours. No servers of ours. We don't sell your data.</div>
         </div>
 
         <div class="toc">
@@ -409,6 +409,7 @@
           <li><strong>Crash reports</strong> (Firebase Crashlytics) — technical details of a crash, or of a save file the App could not read: stack trace or error text, device model, operating system and app version, a random installation identifier and the names of recent in-app events.</li>
           <li><strong>Advertising data</strong> (Google AdMob) — information Google needs to show and measure ads and to prevent fraud: your IP address (which can show your approximate location), device information and identifiers, your interactions with ads, and technical diagnostics.</li>
           <li><strong>Game Center data</strong> (iOS only; Apple, only if you sign in to Game Center) — your achievements and leaderboard scores.</li>
+          <li><strong>Google Play Games data</strong> (Android only; Google, only if you are signed in to Play Games) — your achievements and leaderboard scores, linked to your Play Games profile, and technical diagnostics from Google's software in the App.</li>
         </ul>
         <p>The App does <strong>not</strong> collect:</p>
         <ul>
@@ -444,7 +445,7 @@
           A few preferences are kept in the App's local settings: whether analytics is on, your daily reward reminder choice, your theme, and whether WinCode 98 Pro is unlocked (the App Store or Google Play confirms the purchase). Google's consent form stores your consent choice on your device as well.
         </p>
         <p>
-          We do not upload this data anywhere: it is not sent to any server of ours, not shared with any third party, and not accessible by us. If you delete the App, the save data on that device is removed.
+          We do not upload this file anywhere: it is not sent to any server of ours, not shared with any third party, and not accessible by us. If you are signed in to Game Center or Play Games, only the achievements and scores described in Sections 4.4 and 4.5 are sent to that service. If you delete the App, the save data on that device is removed.
         </p>
         <p>The only copy that can leave your device is your own backup, which you control in your device settings:</p>
         <ul>
@@ -491,15 +492,23 @@
 
         <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.4 Apple Game Center (iOS only)</h3>
         <p>
-          Game Center is optional; the App offers it after your first few minutes of play. If you sign in, the App reports your achievements and your scores on three leaderboards (lines of code written all-time and this week, and your fastest run through the Machine Code Era) to Apple. Leaderboards show your Game Center name to other players according to your Game Center settings. Game Center is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>; we do not receive your Apple ID. On Android, achievements are kept only in the game itself.
+          Game Center is optional; the App offers it after your first few minutes of play. If you sign in, the App reports your achievements and your scores on three leaderboards (lines of code written all-time and this week, and your fastest run through the Machine Code Era) to Apple. Leaderboards show your Game Center name to other players according to your Game Center settings. Game Center is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>; we do not receive your Apple ID.
         </p>
 
-        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.5 In-App Purchase — WinCode 98 Pro</h3>
+        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.5 Google Play Games (Android only)</h3>
+        <p>
+          Google Play Games is optional: without it the game works the same, and your achievements stay in the game itself. If you already have a Play Games profile, Google may sign you in automatically when the App starts; if not, you can sign in from the App's Achievements screen. While you are signed in, the App reports your achievements and your scores on three leaderboards (lines of code written all-time and this week, and your fastest run through the Machine Code Era) to Google. Your Play Games name and picture, achievements and scores can be shown to other players according to your Play Games profile settings.
+        </p>
+        <p>
+          The App uses Play Games only for achievements and leaderboards. It does not ask for your friends list, does not store your Play Games name or player ID, and does not use Play Games data for ads. Google handles this data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>; we do not receive your Google Account email. See Google's help on <a href="https://support.google.com/googleplay/answer/3129346" target="_blank" rel="noopener">Play Games profile privacy settings</a> and on <a href="https://support.google.com/googleplay/answer/9130646" target="_blank" rel="noopener">deleting your Play Games data or profile</a>.
+        </p>
+
+        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.6 In-App Purchase — WinCode 98 Pro</h3>
         <p>
           WinCode 98 Pro is an optional one-time purchase made through the Apple App Store (iOS) or Google Play (Android). Apple or Google processes the payment; the App only asks the store, through Apple's StoreKit or Google Play Billing, whether Pro is unlocked. We never receive your payment details, and purchases are not sent to analytics.
         </p>
 
-        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.6 Daily Reward Reminders</h3>
+        <h3 style="margin: 18px 0 6px; font-size:15px; font-weight:700; color:var(--navy);">4.7 Daily Reward Reminders</h3>
         <p>
           If you allow notifications, the App schedules daily reward reminders on your device. They are local notifications: nothing is sent to a server, and you can turn them off in the App's Settings or in your device's notification settings at any time.
         </p>
@@ -536,12 +545,13 @@
           <li><strong>Android (advertising ID):</strong> <em>Android Settings → Google → Ads</em> (on some devices: <em>Settings → Privacy → Ads</em>) — reset or delete your advertising ID.</li>
           <li><strong>Reminders:</strong> <em>Settings → Daily reward reminder</em> inside the App, or <em>iOS Settings → Notifications → WinCode 98</em> / <em>Android Settings → Apps → WinCode 98 → Notifications</em>.</li>
           <li><strong>Game Center (iOS):</strong> sign out in <em>iOS Settings → Game Center</em>.</li>
+          <li><strong>Google Play Games (Android):</strong> change who can see your profile, or delete your data for this game, in your Play Games profile settings (<a href="https://support.google.com/googleplay/answer/9130646" target="_blank" rel="noopener">Google's instructions</a>).</li>
         </ul>
 
         <!-- 8 -->
         <h2 id="children">8. Children's Privacy</h2>
         <p>
-          The App is suitable for general audiences and is not directed specifically at children. It has no accounts, no chat and no way to share personal information with other players.
+          The App is suitable for general audiences and is not directed specifically at children. It has no accounts, no chat and no way to share personal information with other players. Leaderboards belong to Game Center or Play Games and show the player name you use there.
         </p>
         <p>
           We do not knowingly collect personal data from children. If you believe a child's data has been collected through the App, please contact us and we will help remove it.
@@ -553,7 +563,7 @@
           Firebase Analytics event data is kept for <strong>up to 14 months</strong> and then deleted automatically. Crashlytics crash reports are kept for <strong>90 days</strong>.
         </p>
         <p>
-          Your local game save data is stored on your device until you reset progress or uninstall the App. Copies in your own iCloud, computer or Google backup are kept and deleted under the settings of that service.
+          Your local game save data is stored on your device until you reset progress or uninstall the App. Copies in your own iCloud, computer or Google backup are kept and deleted under the settings of that service. Achievements and scores already sent to Game Center or Play Games are kept by Apple or Google; "Reset Progress" and uninstalling the App do not remove them.
         </p>
         <p>
           To request deletion of analytics data associated with your use of the App, contact us at <a href="mailto:kremenchuksh@gmail.com">kremenchuksh@gmail.com</a>.
@@ -572,7 +582,7 @@
           <li><strong>To back up your data:</strong> Use your device's standard backup features (iCloud or computer backup on iOS, Google backup on Android).</li>
         </ul>
         <p>
-          If you have questions about data that Apple or Google may hold in connection with store downloads, purchases or Game Center, please contact Apple or Google directly.
+          If you have questions about data that Apple or Google may hold in connection with store downloads, purchases, Game Center or Play Games, please contact Apple or Google directly.
         </p>
 
         <!-- 11 -->
@@ -603,7 +613,7 @@
 
         <hr/>
         <p style="font-size:13px; color:var(--shadow);">
-          This privacy policy was last reviewed and updated on December 24, 2026.<br/>
+          This privacy policy was last reviewed and updated on December 26, 2026.<br/>
           WinCode 98 — © 2026 All rights reserved.
         </p>
 
